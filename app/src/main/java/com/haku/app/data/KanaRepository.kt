@@ -149,14 +149,14 @@ object KanaRepository {
         RoadmapStage(
             id = "stage_vocab",
             stepNumber = 3,
-            title = "3단계 · 단어 공부",
-            subtitle = "주제별 필수 단어장과 S펜 단어 깜지 연습장 연동",
+            title = "3단계 · 단어 공부 (Step 0~1 · 350단어)",
+            subtitle = "가나 입문 100단어 + 왕초보 필수 250단어, 한자 후리가나 & S펜 필기",
             details = listOf(
-                "JLPT N5~N4 주제별 단어장",
-                "단어 보고 S펜 연습장에 바로 따라쓰기",
-                "망각 곡선 기반 복습 퀴즈"
+                "Step 0 가나 입문(100) + Step 1 왕초보 필수(250) 수록",
+                "한자 + 후리가나 표시 및 원터치 후리가나 숨기기",
+                "S펜 단어 따라쓰기 & 망각곡선 자동 복습 퀴즈"
             ),
-            status = LearningStageStatus.UPCOMING
+            status = LearningStageStatus.ACTIVE
         ),
         RoadmapStage(
             id = "stage_conversation",

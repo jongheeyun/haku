@@ -48,6 +48,7 @@ import com.haku.app.ui.HakuUiState
 fun RoadmapScreen(
     uiState: HakuUiState,
     onGoToKanaStudy: () -> Unit,
+    onGoToVocabStudy: () -> Unit,
     onUpdateStylusPrefs: ((StylusPreferences) -> StylusPreferences) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -55,6 +56,7 @@ fun RoadmapScreen(
     val hiraganaTotal = uiState.totalCount(KanaScript.HIRAGANA, KanaCategory.SEION)
     val katakanaMastered = uiState.masteredCount(KanaScript.KATAKANA, KanaCategory.SEION)
     val katakanaTotal = uiState.totalCount(KanaScript.KATAKANA, KanaCategory.SEION)
+    val availableVocabSteps = uiState.vocabSteps.filter { it.available }
 
     LazyColumn(
         modifier = modifier
@@ -77,7 +79,7 @@ fun RoadmapScreen(
             }
         }
 
-        // Overall Kana Progress Summary
+        // Overall Kana + Vocab Progress Summary
         item {
             Card(
                 shape = RoundedCornerShape(18.dp),
@@ -90,7 +92,7 @@ fun RoadmapScreen(
                         .padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    Text("현재 문자 학습 현황", style = MaterialTheme.typography.titleMedium)
+                    Text("현재 학습 현황", style = MaterialTheme.typography.titleMedium)
 
                     ProgressRow(
                         label = "히라가나 기본 46자",
@@ -102,6 +104,13 @@ fun RoadmapScreen(
                         done = katakanaMastered,
                         total = katakanaTotal
                     )
+                    availableVocabSteps.forEach { step ->
+                        ProgressRow(
+                            label = "단어 ${step.title}",
+                            done = uiState.stepMasteredCount(step),
+                            total = step.allWords.size
+                        )
+                    }
                 }
             }
         }
@@ -110,7 +119,12 @@ fun RoadmapScreen(
         items(KanaRepository.learningRoadmap, key = { it.id }) { stage ->
             RoadmapStageCard(
                 stage = stage,
-                onStartActive = onGoToKanaStudy
+                onStartActive = {
+                    when (stage.id) {
+                        "stage_vocab" -> onGoToVocabStudy()
+                        else -> onGoToKanaStudy()
+                    }
+                }
             )
         }
 
@@ -288,7 +302,7 @@ private fun RoadmapStageCard(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(12.dp)
                 ) {
-                    Text("문자 공부 시작하기")
+                    Text(if (stage.id == "stage_vocab") "단어 공부 시작하기" else "문자 공부 시작하기")
                 }
             }
         }
